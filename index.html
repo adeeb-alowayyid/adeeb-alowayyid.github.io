@@ -132,6 +132,34 @@ a{color:inherit}
 </section>
 
 <style>
+#certs h2{font-size:clamp(32px,4.5vw,52px)}
+#certs .lead{font-size:18px;color:var(--mute);margin:14px 0 34px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cert{display:flex;flex-direction:column;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0;overflow:hidden;cursor:zoom-in;color:inherit;font:inherit;transition:transform .25s,border-color .25s}
+.cert:hover{transform:translateY(-4px);border-color:var(--red)}
+.cert:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cert .im{background:#eef1f2;padding:14px;border-bottom:1px solid var(--line)}
+.cert img{display:block;width:100%;aspect-ratio:1.414;object-fit:contain;border-radius:6px;box-shadow:0 8px 20px -10px #0005}
+.cert .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.cert .code{align-self:flex-start;font:600 12px/1 Inter,sans-serif;letter-spacing:.04em;color:#fff;background:var(--pet);padding:6px 9px;border-radius:999px}
+.cert h3{font-size:18px;line-height:1.3}
+.cert .by{font-size:14.5px;color:var(--ink);font-weight:500}
+.cert .dt{font-size:13.5px;color:var(--mute)}
+@media(max-width:900px){.certs{grid-template-columns:1fr}}
+</style>
+<section class="s" id="certs" data-name="Certifications">
+ <div class="wrap">
+  <h2 class="in" data-t="cs.h">Professional certifications</h2>
+  <p class="lead in" data-t="cs.l">Click a certificate to see it in full.</p>
+  <div class="certs in">
+   <button class="cert" type="button" data-img="assets/cert-pl300.jpg"><div class="im"><img src="assets/cert-pl300.jpg" alt="Microsoft Certified: Power BI Data Analyst Associate certificate" loading="lazy"></div><div class="tx"><span class="code">PL-300</span><h3 data-t="c1n">Microsoft Certified: Power BI Data Analyst Associate</h3><span class="by" data-t="c1b">Microsoft</span><span class="dt" data-t="c1d">Earned October 2026 · Valid to October 2027</span></div></button>
+   <button class="cert" type="button" data-img="assets/cert-cdmp.jpg"><div class="im"><img src="assets/cert-cdmp.jpg" alt="Certified Data Management Professional certificate" loading="lazy"></div><div class="tx"><span class="code">CDMP</span><h3 data-t="c2n">Certified Data Management Professional (Associate)</h3><span class="by" data-t="c2b">DAMA International</span><span class="dt" data-t="c2d">Issued February 2026 · Valid to February 2029</span></div></button>
+   <button class="cert" type="button" data-img="assets/cert-ecba.jpg"><div class="im"><img src="assets/cert-ecba.jpg" alt="Entry Certificate in Business Analysis certificate" loading="lazy"></div><div class="tx"><span class="code">ECBA</span><h3 data-t="c3n">Entry Certificate in Business Analysis</h3><span class="by" data-t="c3b">IIBA, International Institute of Business Analysis</span><span class="dt" data-t="c3d">Issued June 2023</span></div></button>
+  </div>
+ </div>
+</section>
+
+<style>
 #work{background:var(--pet);color:var(--on)}
 #work h2{font-size:clamp(32px,4.5vw,52px)}
 #work .lead{color:#c9dbe0;margin:14px 0 36px;font-size:18px}
@@ -210,7 +238,7 @@ a{color:inherit}
 <style>
 dialog{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);width:100%}
 dialog::backdrop{background:#071a20e6}
-dialog img{display:block;width:100%;border-radius:12px}
+dialog img{display:block;max-width:100%;max-height:84vh;width:auto;margin:0 auto;border-radius:12px}
 dialog button{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#14262d;font-size:22px;cursor:pointer}
 dialog p{color:#c9dbe0;text-align:center;margin:10px 0 0;font-size:14px}
 </style>
@@ -260,7 +288,7 @@ S.forEach(s=>io.observe(s));
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(document.getElementById('lb').open)return;if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}});
 const lb=document.getElementById('lb');
-document.addEventListener('click',e=>{const t=e.target.closest('[data-img]');if(!t)return;document.getElementById('lbi').src=t.dataset.img;const cap=document.querySelector('#'+t.dataset.p+' h2').textContent;document.getElementById('lbi').alt=cap;document.getElementById('lbc').textContent=cap;lb.showModal()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-img]');if(!t)return;document.getElementById('lbi').src=t.dataset.img;const cap=t.dataset.p?document.querySelector('#'+t.dataset.p+' h2').textContent:t.querySelector('h3').textContent;document.getElementById('lbi').alt=cap;document.getElementById('lbc').textContent=cap;lb.showModal()});
 document.getElementById('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 const AR={
 'h.k':'محلل بيانات · الرياض · متاح لفرص جديدة',
@@ -308,7 +336,11 @@ const AR={
 'c.p':'تبحث عن محلل بيانات يحوّل البيانات المبعثرة إلى لوحة معلومات تعتمد عليها الإدارة فعلًا؟ يسعدني تواصلك.',
 'c.cv':'تحميل سيرتي الذاتية <small>PDF · صفحة واحدة</small>','c.ph':'الجوال','c.em':'البريد الإلكتروني',
 'c.ft':'صُمّم يدويًا بـ HTML وCSS · مستضاف على GitHub Pages',
-'n.home':'الرئيسية','n.about':'نبذة','n.work':'الأعمال','n.hr':'الموارد البشرية','n.spl':'الدوري السعودي','n.pop':'السكان','n.contact':'تواصل'
+'cs.h':'الشهادات المهنية','cs.l':'اضغط على أي شهادة لعرضها بالحجم الكامل.',
+'c1n':'شهادة مايكروسوفت المعتمدة: محلل بيانات Power BI','c1b':'مايكروسوفت (Microsoft)','c1d':'حصلت عليها أكتوبر 2026 · سارية حتى أكتوبر 2027',
+'c2n':'محترف إدارة البيانات المعتمد – مستوى Associate','c2b':'منظمة DAMA الدولية (DAMA International)','c2d':'صدرت فبراير 2026 · سارية حتى فبراير 2029',
+'c3n':'الشهادة التمهيدية في تحليل الأعمال','c3b':'المعهد الدولي لتحليل الأعمال (IIBA)','c3d':'صدرت يونيو 2023',
+'n.certs':'الشهادات','n.home':'الرئيسية','n.about':'نبذة','n.work':'الأعمال','n.hr':'الموارد البشرية','n.spl':'الدوري السعودي','n.pop':'السكان','n.contact':'تواصل'
 };
 const EN={};document.querySelectorAll('[data-t]').forEach(el=>{if(!(el.dataset.t in EN))EN[el.dataset.t]=el.innerHTML});
 const setLang=l=>{const ar=l==='ar';document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
