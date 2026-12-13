@@ -90,7 +90,7 @@ a{color:inherit}
    <p class="l in" data-t="h.l">I turn raw data into clear decisions for HR, operations and leadership.</p>
    <div class="kpi in">
     <div><b data-n="3">0</b><small data-t="h.k1">Certifications<br>PL-300 · CDMP · ECBA</small></div>
-    <div><b data-n="3">0</b><small data-t="h.k2">Power BI case studies below</small></div>
+    <div><b data-n="4">0</b><small data-t="h.k2">Power BI case studies below</small></div>
     <div><b data-n="6">0</b><small data-t="h.k3">Tools, from SQL to SAP Analytics Cloud</small></div>
    </div>
    <div class="acts in"><a class="btn fill" href="#work" data-t="h.b1">See my work ↓</a><a class="btn" href="assets/Adeeb-Alowayyid-CV.pdf" target="_blank" rel="noopener" data-t="h.b2">Download CV ↓</a><a class="btn" href="https://github.com/adeeb-alowayyid" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -163,7 +163,8 @@ a{color:inherit}
 #work{background:var(--pet);color:var(--on)}
 #work h2{font-size:clamp(32px,4.5vw,52px)}
 #work .lead{color:#c9dbe0;margin:14px 0 36px;font-size:18px}
-.idx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1200px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .idx a{display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:#ffffff10;border:1px solid #ffffff22;transition:transform .25s,border-color .25s}
 .idx a:hover{transform:translateY(-4px);border-color:#ff6b6b}
 .idx img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
@@ -176,7 +177,7 @@ a{color:inherit}
 </style>
 <section class="s" id="work" data-name="Work" data-dark>
  <div class="wrap">
-  <h2 class="in" data-t="w.h">Three dashboards, three questions answered.</h2>
+  <h2 class="in" data-t="w.h">Four dashboards, four questions answered.</h2>
   <p class="lead in" data-t="w.l">Each case study starts with the question and the headline number. The full files and README are on GitHub.</p>
   <div class="idx in" id="idx"></div>
  </div>
@@ -265,7 +266,14 @@ const P=[
   big:'+34%',bigS:'population growth from 2010 to 2022',bigL:'population growth, from 23.98M in 2010 to 32.18M in 2022 (about 2.5% a year)',
   ins:['Riyadh and Makkah together hold 51.6% of the population.','Non-Saudi residents peaked in 2016 at 14.6M, then fell 15% by 2021; Saudi nationals grew every year.','Among Saudis there are 101 males per 100 females; among non-Saudis, 326.'],
   tools:['Power BI','DAX','Power Query','Custom region map','Bilingual dark theme','PBIP + Git','Python'],
-  gh:'https://github.com/adeeb-alowayyid/Saudi-Population-PowerBI'}
+  gh:'https://github.com/adeeb-alowayyid/Saudi-Population-PowerBI'},
+ {id:'re',name:'Saudi Real Estate',title:'Saudi Real Estate Market',tag:'Power BI · 2020–2026 · 1.35M real MOJ deals',img:'assets/realestate.jpg',
+  q:'Are Saudi homes becoming harder to afford, and what changed in Riyadh after the March 2025 measures?',
+  big:'2.8×',bigS:'residential price per m² from 2020 to 2025',bigL:'residential price per m², from 399 SAR in 2020 to 1,111 SAR in 2025, while deals per quarter fell 24% from the 2021 peak',
+  ins:['A typical residential deal now costs 2.6 years of Saudi household income, up from 1.4 in 2020.','In Riyadh, quarterly deals fell 83% from the 2021 Q1 peak to 2026 Q1, and price per m² eased 16% from its 2025 Q1 high.','Riyadh is 17% of the Kingdom\u2019s deals but 48.5% of their value.'],
+  tools:['Power BI','DAX','Power Query','Parquet','Python data cleaning','Map with region shapes','PBIP + Git'],
+  clean:'Removed 89,879 rows (6.2%): a published quarter that repeated another, token 5,000 SAR prices and extreme price per m² outliers; 16 region spellings merged into 13.',
+  gh:'https://github.com/adeeb-alowayyid/Saudi-Real-Estate-PowerBI'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('idx').innerHTML=P.map(p=>`<a href="#${p.id}"><img src="${p.img}" alt="${esc(p.title)} dashboard" loading="lazy"><div><b class="num">${esc(p.big)}</b><span class="bl" data-t="${p.id}.bigS">${esc(p.bigS)}</span><h3 data-t="${p.id}.title">${esc(p.title)}</h3><small data-t="${p.id}.tag2">${esc(p.tag)}</small></div></a>`).join('');
@@ -301,10 +309,20 @@ const AR={
 'f1h':'استخراج','f1p':'SQL وأنظمة المصدر','f2h':'تنظيف','f2p':'Power Query وKNIME','f3h':'نمذجة','f3p':'Star Schema وDAX',
 'f4h':'عرض مرئي','f4p':'Power BI وSAP Analytics Cloud وExcel','f5h':'تفسير','f5p':'رؤى تساعد القادة على اتخاذ القرار',
 'e1s':'التعليم','e1b':'بكالوريوس نظم المعلومات الإدارية','e2s':'الشهادات','e2b':'PL-300 محلل بيانات Power BI · CDMP · ECBA',
-'w.h':'ثلاث لوحات معلومات، ثلاثة أسئلة وإجاباتها.',
+'w.h':'أربع لوحات معلومات، أربعة أسئلة وإجاباتها.',
 'w.l':'كل مشروع يبدأ بسؤال وبأهم رقم خرج منه. الملفات الكاملة والشرح على GitHub.',
+'re.tag':'المشروع 4 من 4 · Power BI · 2020–2026 · 1.35 مليون صفقة حقيقية من وزارة العدل','re.tag2':'Power BI · 2020–2026 · بيانات وزارة العدل',
+'re.title':'سوق العقار السعودي',
+'re.q':'هل صار شراء البيت أصعب على الأسر السعودية، وش اللي تغيّر في الرياض بعد قرارات مارس 2025؟',
+'re.bigS':'تضاعف سعر المتر السكني من 2020 إلى 2025',
+'re.bigL':'سعر المتر السكني، من 399 ريال في 2020 إلى 1,111 ريال في 2025، بينما نزلت الصفقات الربعية 24% عن ذروة 2021',
+'re.i0':'الصفقة السكنية النموذجية تكلّف الآن 2.6 سنة من دخل الأسرة السعودية، مقابل 1.4 في 2020.',
+'re.i1':'في الرياض نزلت الصفقات الربعية 83% من ذروة الربع الأول 2021 إلى الربع الأول 2026، وتراجع سعر المتر 16% عن أعلى مستوى في الربع الأول 2025.',
+'re.i2':'الرياض تمثّل 17% من صفقات المملكة لكنها 48.5% من قيمتها.',
+'re.clean':'<strong>تنظيف البيانات:</strong> حذف 89,879 سجلًا (6.2%): ربع منشور مكرر من ربع آخر، وأسعار رمزية 5,000 ريال، وقيم شاذة لسعر المتر، ودمج 16 تهجئة للمناطق إلى 13.',
+'re.t3':'Parquet','re.t4':'تنظيف بيانات بـ Python','re.t5':'خريطة بحدود المناطق',
 'p.gh':'المشروع كامل على GitHub ↗','p.view':'عرض اللوحة','p.note':'اضغط للتكبير',
-'hr.tag':'المشروع 1 من 3 · Power BI · 2022–2025 · بيانات افتراضية','hr.tag2':'Power BI · 2022–2025 · بيانات افتراضية',
+'hr.tag':'المشروع 1 من 4 · Power BI · 2022–2025 · بيانات افتراضية','hr.tag2':'Power BI · 2022–2025 · بيانات افتراضية',
 'hr.title':'لوحة تحليلات الموارد البشرية',
 'hr.q':'هل تسير شركة تصنيع سعودية فيها 970 موظفًا نحو هدف السعودة، وأين تخسر موظفيها؟',
 'hr.bigS':'نسبة السعودة في 2025، ارتفاعًا من 36.7%',
@@ -313,7 +331,7 @@ const AR={
 'hr.i1':'29% من حالات ترك العمل تحدث في السنة الأولى من الخدمة.',
 'hr.i2':'العمل الإضافي يكلّف نحو 3.6% من الرواتب، وقسم الإنتاج يستهلك قرابة نصف ساعاته.',
 'hr.t3':'Star Schema',
-'spl.tag':'المشروع 2 من 3 · Power BI · 2000–2024 · 5,640 انتقالًا','spl.tag2':'Power BI · 2000–2024 · 5,640 انتقالًا',
+'spl.tag':'المشروع 2 من 4 · Power BI · 2000–2024 · 5,640 انتقالًا','spl.tag2':'Power BI · 2000–2024 · 5,640 انتقالًا',
 'spl.title':'انتقالات الدوري السعودي للمحترفين',
 'spl.q':'كيف تغيّرت انتقالات الدوري السعودي خلال 24 موسمًا، وأين ذهبت الأموال؟',
 'spl.bigS':'من رسوم الانتقالات كلها صُرفت في موسم 2023/24 وحده',
@@ -323,7 +341,7 @@ const AR={
 'spl.i2':'75% من الانتقالات تتم في فترة الانتقالات الصيفية.',
 'spl.clean':'<strong>تنظيف البيانات:</strong> حذفت نحو 1,500 انتقال محلي مكرر و600 سجل ليست انتقالات.',
 'spl.t2':'تنظيف البيانات','spl.t3':'31 ناديًا',
-'pop.tag':'المشروع 3 من 3 · Power BI · 2010–2022 · بيانات رسمية من الهيئة العامة للإحصاء','pop.tag2':'Power BI · 2010–2022 · بيانات الهيئة العامة للإحصاء',
+'pop.tag':'المشروع 3 من 4 · Power BI · 2010–2022 · بيانات رسمية من الهيئة العامة للإحصاء','pop.tag2':'Power BI · 2010–2022 · بيانات الهيئة العامة للإحصاء',
 'pop.title':'أطلس سكان المملكة',
 'pop.q':'كيف تغيّر عدد سكان المملكة في مناطقها الـ13، ومن يتكوّن منهم؟',
 'pop.bigS':'نمو السكان من 2010 إلى 2022',
@@ -340,7 +358,7 @@ const AR={
 'c1n':'شهادة مايكروسوفت المعتمدة: محلل بيانات Power BI','c1b':'مايكروسوفت (Microsoft)','c1d':'حصلت عليها أكتوبر 2026 · سارية حتى أكتوبر 2027',
 'c2n':'محترف إدارة البيانات المعتمد – مستوى Associate','c2b':'منظمة DAMA الدولية (DAMA International)','c2d':'صدرت فبراير 2026 · سارية حتى فبراير 2029',
 'c3n':'الشهادة التمهيدية في تحليل الأعمال','c3b':'المعهد الدولي لتحليل الأعمال (IIBA)','c3d':'صدرت يونيو 2023',
-'n.certs':'الشهادات','n.home':'الرئيسية','n.about':'نبذة','n.work':'الأعمال','n.hr':'الموارد البشرية','n.spl':'الدوري السعودي','n.pop':'السكان','n.contact':'تواصل'
+'n.certs':'الشهادات','n.home':'الرئيسية','n.about':'نبذة','n.work':'الأعمال','n.hr':'الموارد البشرية','n.spl':'الدوري السعودي','n.pop':'السكان','n.re':'العقار','n.contact':'تواصل'
 };
 const EN={};document.querySelectorAll('[data-t]').forEach(el=>{if(!(el.dataset.t in EN))EN[el.dataset.t]=el.innerHTML});
 const setLang=l=>{const ar=l==='ar';document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
